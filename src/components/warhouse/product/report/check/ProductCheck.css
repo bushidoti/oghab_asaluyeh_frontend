@@ -1,0 +1,51 @@
+@import '../../../../warehouse-theme.css';
+
+.wh-check-page {
+    color: var(--wh-text);
+}
+
+.wh-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.wh-check-page .ant-table-wrapper {
+    overflow: hidden;
+}
+
+.wh-check-page .ant-table {
+    background: var(--wh-surface);
+}
+
+.wh-check-page .ant-table-thead > tr > th {
+    background: var(--wh-surface-raised) !important;
+    color: var(--wh-text-muted) !important;
+    border-bottom: 1px solid var(--wh-border) !important;
+    font-weight: 600;
+}
+
+.wh-check-page .ant-table-tbody > tr > td {
+    border-bottom: 1px solid var(--wh-border) !important;
+}
+
+.wh-check-page .ant-table-tbody > tr:hover > td {
+    background: var(--wh-accent-subtle) !important;
+}
+
+@media (max-width: 640px) {
+    .wh-check-page {
+        padding: 0;
+    }
+
+    .wh-toolbar .ant-btn {
+        flex: 1 1 auto;
+    }
+
+    .wh-check-page .ant-table-thead > tr > th,
+    .wh-check-page .ant-table-tbody > tr > td {
+        padding: 8px !important;
+        font-size: 12px;
+    }
+}

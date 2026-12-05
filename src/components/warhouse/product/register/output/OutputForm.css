@@ -1,0 +1,108 @@
+@import '../../../../warehouse-theme.css';
+
+.wh-output-form {
+    color: var(--wh-text);
+}
+
+.wh-section {
+    background: var(--wh-surface);
+    border: 1px solid var(--wh-border);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.wh-section-title {
+    color: var(--wh-text-muted);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+}
+
+.wh-header-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px 16px;
+}
+
+.wh-header-grid .ant-form-item {
+    margin-bottom: 0;
+}
+
+.wh-counter input[disabled] {
+    background: var(--wh-accent-subtle) !important;
+    border-color: var(--wh-accent) !important;
+    color: var(--wh-accent) !important;
+    font-weight: 700 !important;
+    -webkit-text-fill-color: var(--wh-accent);
+    text-align: center;
+}
+
+/* Product row: quantity going OUT is the one figure operators need to get
+   right, so it gets its own visually distinct column treatment via
+   .wh-qty-cell rather than looking identical to every other field. */
+.wh-product-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 0.8fr 0.7fr 1.4fr;
+    gap: 12px;
+    align-items: start;
+    padding: 14px;
+    background: var(--wh-surface-raised);
+    border: 1px solid var(--wh-border);
+    border-radius: 8px;
+    position: relative;
+}
+
+.wh-product-row .ant-form-item {
+    margin-bottom: 0;
+}
+
+.wh-qty-cell .ant-input-number {
+    width: 100%;
+    border-width: 1.5px;
+}
+
+.wh-product-row-remove {
+    position: absolute;
+    top: 10px;
+    inset-inline-end: 10px;
+    color: var(--wh-text-muted);
+    cursor: pointer;
+    transition: color 0.15s ease;
+}
+
+.wh-product-row-remove:hover {
+    color: var(--wh-danger);
+}
+
+@media (max-width: 900px) {
+    .wh-product-row {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 560px) {
+    .wh-product-row {
+        grid-template-columns: 1fr;
+    }
+
+    .wh-output-form {
+        padding: 0;
+    }
+
+    .wh-section {
+        padding: 14px;
+    }
+}
+
+@media (max-width: 640px) {
+    .wh-submit-bar {
+        position: sticky;
+        bottom: 0;
+        background: var(--wh-bg);
+        padding-top: 10px;
+        margin-top: 4px;
+    }
+}

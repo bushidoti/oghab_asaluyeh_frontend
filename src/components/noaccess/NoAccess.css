@@ -1,0 +1,25 @@
+@import '../warehouse-theme.css';
+
+.wh-no-access-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--wh-bg);
+    padding: 20px;
+}
+
+.wh-no-access-page .ant-result-title,
+.wh-no-access-page .ant-result-subtitle {
+    color: var(--wh-text);
+}
+
+.wh-no-access-page .ant-result-subtitle {
+    color: var(--wh-text-muted);
+}
+
+@media (max-width: 480px) {
+    .wh-no-access-page .ant-result-icon > * {
+        transform: scale(0.8);
+    }
+}

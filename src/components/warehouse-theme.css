@@ -1,0 +1,5 @@
+/**
+ * The warehouse module stylesheets used to import their own copy of the color variables from here.
+ * The variables (--wh-*) now come from src/styles/tokens.css (imported once in index.tsx), so this file
+ * is intentionally empty. It stays only so the existing `@import '../warehouse-theme.css'` lines keep working.
+ */

@@ -1,0 +1,45 @@
+@import '../warehouse-theme.css';
+
+/* Compact status chip in the top bar. Green/red (not the brand blue) because this is connectivity,
+   not "needs attention"; the convention operators already know from every connected-device indicator. */
+.wh-scanner-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+    background: var(--wh-surface-raised);
+    white-space: nowrap;
+}
+
+.wh-scanner-status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.wh-scanner-status.is-online {
+    color: var(--wh-success);
+}
+
+.wh-scanner-status.is-online .wh-scanner-status-dot {
+    background: var(--wh-success);
+}
+
+.wh-scanner-status.is-offline {
+    color: var(--wh-text-muted);
+}
+
+.wh-scanner-status.is-offline .wh-scanner-status-dot {
+    background: var(--wh-danger);
+}
+
+/* the label is dropped on narrow screens; the dot still tells the state */
+@media (max-width: 640px) {
+    .wh-scanner-status-label {
+        display: none;
+    }
+}

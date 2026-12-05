@@ -1,0 +1,22 @@
+.wh-print-table-wrapper {
+    display: none;
+}
+
+/* Printed output should stay high-contrast on plain white paper — this
+   table intentionally does NOT use the dark/amber warehouse theme, since
+   that's a screen-legibility choice, not a print one. */
+@media print {
+    .wh-print-table-wrapper table {
+        font-size: 9pt;
+        width: 100%;
+    }
+
+    /* Repeats the header row on every printed page instead of only the first. */
+    .wh-print-table-wrapper thead {
+        display: table-header-group;
+    }
+
+    .wh-print-table-wrapper tr {
+        page-break-inside: avoid;
+    }
+}

@@ -1,0 +1,36 @@
+@import '../../../warehouse-theme.css';
+
+.wh-upload-docs {
+    color: var(--wh-text);
+}
+
+.wh-upload-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.wh-upload-toolbar > * {
+    flex: 0 1 auto;
+}
+
+.wh-upload-doc-select {
+    flex: 1 1 320px;
+    min-width: 220px;
+}
+
+@media (max-width: 640px) {
+    .wh-upload-docs {
+        padding: 0;
+    }
+
+    .wh-upload-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .wh-upload-toolbar > * {
+        width: 100%;
+    }
+}

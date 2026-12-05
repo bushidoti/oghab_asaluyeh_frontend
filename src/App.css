@@ -1,0 +1,54 @@
+.message-login {
+    direction: rtl;
+}
+
+/* rows flagged by the pages (expired / disabled) use the semantic tokens */
+.table-expired-rows {
+    background-color: var(--danger-subtle);
+}
+
+.register-form-personal {
+    display: inline-block;
+    margin: 8px;
+    width: 233px;
+}
+
+@media print {
+    @page {
+        size: landscape;
+        margin: 4mm;
+
+    }
+}
+
+/* print layouts (react-to-print) draw their own plain black grid */
+.table {
+    border: 1px solid black;
+    border-collapse: collapse;
+    width: 100%;
+}
+
+.th {
+    border: 1px solid black;
+
+}
+
+.td {
+    border: 1px solid black;
+    text-align: center;
+
+
+}
+
+.disabled-row {
+  background-color: var(--surface-muted);
+  pointer-events: none;
+}
+
+
+.loading {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  background: var(--bg);
+}

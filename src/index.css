@@ -1,0 +1,173 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+    font-family: 'Vazirmatn';
+    src: url('./assets/fonts/Vazirmatn-Variable.woff2') format('woff2');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+blockquote,
+dl,
+dd,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+hr,
+figure,
+p,
+pre {
+  margin: 0;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---- ALL TEXT EXTRA BOLD ---------------------------------------------------------
+   Every piece of text in the app (including antd components, which set their own weights) is extra bold (800).
+   Real headings / <strong> / table headers go to the heaviest weight of the font (900).
+   To undo: delete this block.                                                          */
+body,
+body * {
+    font-weight: 800 !important;
+}
+
+body strong,
+body b,
+body h1,
+body h2,
+body h3,
+body h4,
+body th {
+    font-weight: 900 !important;
+}
+
+/* keyboard focus is always visible; mouse clicks do not draw a ring */
+:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+::selection {
+    background: var(--primary-subtle);
+}
+
+/* quiet scrollbars */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+}
+
+*::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+*::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border-radius: 8px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ---- shared page chrome -------------------------------------------------------- */
+
+/* A white sheet that holds a table or a form. Sections inside pages use this instead of nested panels. */
+.ui-sheet {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.ui-sheet-pad {
+    padding: 16px;
+}
+
+@media (min-width: 640px) {
+    .ui-sheet-pad {
+        padding: 20px;
+    }
+}
+
+/* Table: soft edge, no heavy cell grid. Applies to every antd table in the app. */
+.ant-table-wrapper .ant-table {
+    background: transparent;
+}
+
+.ant-table-wrapper .ant-table-container {
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    overflow: hidden;
+}
+
+.ant-table-wrapper .ant-table-thead > tr > th {
+    font-size: 13px;
+}
+
+.ant-table-wrapper .ant-table-tbody > tr > td {
+    border-bottom: 1px solid var(--border);
+}
+
+.ant-table-wrapper .ant-table-tbody > tr:last-child > td {
+    border-bottom: 0;
+}
+
+.ant-table-wrapper .ant-pagination {
+    margin-top: 16px;
+}
+
+/* toolbar above a table: filters/actions wrap on small screens */
+.wh-toolbar,
+.ui-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+/* a table that sits inside a .ui-sheet needs only the sheet's border */
+.ui-sheet .ant-table-wrapper .ant-table-container {
+    border: 0;
+    border-radius: 0;
+}
+
+/* "bordered" tables keep their outer edge but lose the heavy vertical grid */
+.ant-table-wrapper .ant-table-bordered .ant-table-cell,
+.ant-table-wrapper .ant-table-bordered .ant-table-thead > tr > th,
+.ant-table-wrapper .ant-table-bordered .ant-table-tbody > tr > td {
+    border-inline-end: 0 !important;
+}
+
+/* "خروج" and other danger items on the (now light) drawer menu */
+.ant-menu-dark .ant-menu-item.ant-menu-item-danger,
+.ant-menu-dark .ant-menu-item.ant-menu-item-danger .ant-menu-item-icon {
+    color: var(--danger);
+}

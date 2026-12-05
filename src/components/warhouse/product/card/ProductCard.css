@@ -1,0 +1,78 @@
+@import '../../../warehouse-theme.css';
+
+.wh-card-page {
+    color: var(--wh-text);
+}
+
+.wh-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+/* A wide, many-column ledger table genuinely needs horizontal scroll on
+   small screens — that's expected, not a responsiveness failure. What
+   matters is that the scroll area itself feels native on a touch device
+   (momentum scroll, a visible amber thumb instead of a bare OS scrollbar)
+   and that text stays legible once things shrink. */
+.wh-card-page .ant-table-wrapper {
+    overflow: hidden;
+}
+
+.wh-card-page .ant-table {
+    background: var(--wh-surface);
+}
+
+.wh-card-page .ant-table-thead > tr > th {
+    background: var(--wh-surface-raised) !important;
+    color: var(--wh-text-muted) !important;
+    border-bottom: 1px solid var(--wh-border) !important;
+    font-weight: 600;
+}
+
+.wh-card-page .ant-table-tbody > tr > td {
+    border-bottom: 1px solid var(--wh-border) !important;
+}
+
+.wh-card-page .ant-table-tbody > tr:hover > td {
+    background: var(--wh-accent-subtle) !important;
+}
+
+.wh-card-page .ant-table-body {
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: var(--wh-accent) transparent;
+}
+
+.wh-card-page .ant-table-body::-webkit-scrollbar {
+    height: 10px;
+}
+
+.wh-card-page .ant-table-body::-webkit-scrollbar-thumb {
+    background: var(--wh-accent);
+    border-radius: 6px;
+}
+
+.wh-card-page .ant-table-title {
+    background: var(--wh-surface);
+    color: var(--wh-text);
+    font-weight: 700;
+    border-bottom: 1px solid var(--wh-border);
+}
+
+@media (max-width: 768px) {
+    .wh-card-page {
+        padding: 0;
+    }
+
+    .wh-card-page .ant-table-thead > tr > th,
+    .wh-card-page .ant-table-tbody > tr > td {
+        padding: 8px !important;
+        font-size: 12px;
+    }
+
+    .wh-toolbar .ant-btn {
+        flex: 1 1 auto;
+    }
+}

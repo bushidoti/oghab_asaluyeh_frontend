@@ -1,0 +1,140 @@
+@import '../../../../warehouse-theme.css';
+
+/* Page shell */
+.wh-input-form {
+    color: var(--wh-text);
+}
+
+/* Section "card" used to group the document header fields and the product list */
+.wh-section {
+    background: var(--wh-surface);
+    border: 1px solid var(--wh-border);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.wh-section-title {
+    color: var(--wh-text-muted);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+}
+
+/* Toggle row (the "خروج همزمان" checkbox) gets an amber-tinted rail so its
+   state is glanceable from a distance, without using red/danger. */
+.wh-toggle-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border: 1px solid var(--wh-border);
+    border-radius: 8px;
+    background: var(--wh-surface-raised);
+    margin-bottom: 16px;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.wh-toggle-row.is-active {
+    border-color: var(--wh-accent);
+    background: var(--wh-accent-subtle);
+}
+
+.wh-toggle-row .ant-checkbox-wrapper {
+    color: var(--wh-text) !important;
+}
+
+/* Header field grid: stacks on mobile, grows into columns on wider screens.
+   Using CSS grid (not fixed inline widths) is what makes this responsive. */
+.wh-header-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px 16px;
+}
+
+.wh-header-grid .ant-form-item {
+    margin-bottom: 0;
+}
+
+/* Read-only counters (code / factor / check numbers) get an amber-outlined
+   "badge" look so operators can find the auto-generated number at a glance. */
+.wh-counter input[disabled] {
+    background: var(--wh-accent-subtle) !important;
+    border-color: var(--wh-accent) !important;
+    color: var(--wh-accent) !important;
+    font-weight: 700 !important;
+    -webkit-text-fill-color: var(--wh-accent);
+    text-align: center;
+}
+
+/* One product line. Grid instead of the old fixed-pixel Flex row so it
+   reflows cleanly from a 4-column desktop layout down to single-column
+   on a handheld scanner/phone. */
+.wh-product-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 0.8fr 0.7fr;
+    gap: 12px;
+    align-items: end;
+    padding: 14px;
+    background: var(--wh-surface-raised);
+    border: 1px solid var(--wh-border);
+    border-radius: 8px;
+    position: relative;
+}
+
+.wh-product-row.has-consumable {
+    grid-template-columns: 2fr 1fr 0.8fr 0.7fr 1.4fr;
+}
+
+.wh-product-row .ant-form-item {
+    margin-bottom: 0;
+}
+
+.wh-product-row-remove {
+    position: absolute;
+    top: 10px;
+    inset-inline-end: 10px;
+    color: var(--wh-text-muted);
+    cursor: pointer;
+    transition: color 0.15s ease;
+}
+
+.wh-product-row-remove:hover {
+    color: var(--wh-danger);
+}
+
+@media (max-width: 900px) {
+    .wh-product-row,
+    .wh-product-row.has-consumable {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 560px) {
+    .wh-product-row,
+    .wh-product-row.has-consumable {
+        grid-template-columns: 1fr;
+    }
+
+    .wh-input-form {
+        padding: 0;
+    }
+
+    .wh-section {
+        padding: 14px;
+    }
+}
+
+/* Sticky submit bar on small screens so "ثبت" stays reachable without
+   scrolling back up after adding several rows. */
+@media (max-width: 640px) {
+    .wh-submit-bar {
+        position: sticky;
+        bottom: 0;
+        background: var(--wh-bg);
+        padding-top: 10px;
+        margin-top: 4px;
+    }
+}

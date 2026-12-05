@@ -1,0 +1,103 @@
+/**
+ * Design tokens - the single source for plain CSS / Tailwind arbitrary values.
+ * theme.ts mirrors these values for Ant Design (a unit test keeps the two in sync).
+ *
+ * ONE-COLOUR THEME: rgb(203, 220, 247) = #CBDCF7.
+ *   - every surface (page, cards, top bar, inputs) is #CBDCF7 itself
+ *   - borders, hover, selection and table headers are #CBDCF7 darkened with black (shades of the same colour)
+ *   - text and primary buttons are the near-black navy #101827; button labels are #CBDCF7
+ * Light and dark mode are identical on purpose: there is only this one colour.
+ * (Success / warning / danger keep their signal colours so statuses stay readable.)
+ *
+ * :root is the light theme; the print iframe (react-to-print) only receives the
+ * stylesheet, never the data-theme attribute, so printed pages are always light.
+ */
+:root {
+    color-scheme: light;
+
+    --bg: #CBDCF7;
+    --surface: #CBDCF7;
+    --surface-muted: #BBCAE3;                        /* #CBDCF7 + 8% black */
+    --border: #A2B0C6;                               /* #CBDCF7 + 20% black */
+    --border-strong: #7A8494;                        /* #CBDCF7 + 40% black */
+
+    --text: #101827;
+    --text-muted: #4D545E;                           /* #CBDCF7 + 62% black */
+    --text-disabled: #707988;
+
+    --primary: #101827;
+    --primary-hover: #1E2738;
+    --primary-active: #2B3650;
+    --primary-subtle: rgba(16, 24, 39, 0.10);
+    --on-primary: #CBDCF7;
+
+    --success: #167A4D;
+    --success-subtle: rgba(22, 122, 77, 0.12);
+    --warning: #8A4F00;
+    --warning-subtle: rgba(138, 79, 0, 0.12);
+    --danger: #B3262B;
+    --danger-subtle: rgba(179, 38, 43, 0.10);
+
+    --sider-bg: #BBCAE3;
+    --sider-bg-deep: #ABB9CF;
+    --sider-text: rgba(16, 24, 39, 0.88);
+    --sider-text-muted: rgba(16, 24, 39, 0.60);
+    --sider-selected: rgba(16, 24, 39, 0.12);
+
+    --radius: 10px;
+    --radius-sm: 8px;
+    --font: 'Vazirmatn', 'Segoe UI', Tahoma, system-ui, sans-serif;
+
+    /* aliases used by the older warehouse-module stylesheets */
+    --wh-bg: var(--bg);
+    --wh-surface: var(--surface);
+    --wh-surface-raised: var(--surface-muted);
+    --wh-border: var(--border);
+    --wh-border-strong: var(--border-strong);
+    --wh-text: var(--text);
+    --wh-text-muted: var(--text-muted);
+    --wh-text-disabled: var(--text-disabled);
+    --wh-accent: var(--primary);
+    --wh-accent-hover: var(--primary-hover);
+    --wh-accent-active: var(--primary-active);
+    --wh-accent-subtle: var(--primary-subtle);
+    --wh-danger: var(--danger);
+    --wh-danger-subtle: var(--danger-subtle);
+    --wh-success: var(--success);
+    --wh-warning: var(--warning);
+    --wh-warning-subtle: var(--warning-subtle);
+}
+
+/* same colours: the theme toggle no longer changes the look */
+:root[data-theme='dark'] {
+    color-scheme: light;
+
+    --bg: #CBDCF7;
+    --surface: #CBDCF7;
+    --surface-muted: #BBCAE3;
+    --border: #A2B0C6;
+    --border-strong: #7A8494;
+
+    --text: #101827;
+    --text-muted: #4D545E;
+    --text-disabled: #707988;
+
+    --primary: #101827;
+    --primary-hover: #1E2738;
+    --primary-active: #2B3650;
+    --primary-subtle: rgba(16, 24, 39, 0.10);
+    --on-primary: #CBDCF7;
+
+    --success: #167A4D;
+    --success-subtle: rgba(22, 122, 77, 0.12);
+    --warning: #8A4F00;
+    --warning-subtle: rgba(138, 79, 0, 0.12);
+    --danger: #B3262B;
+    --danger-subtle: rgba(179, 38, 43, 0.10);
+
+    --sider-bg: #BBCAE3;
+    --sider-bg-deep: #ABB9CF;
+    --sider-text: rgba(16, 24, 39, 0.88);
+    --sider-text-muted: rgba(16, 24, 39, 0.60);
+    --sider-selected: rgba(16, 24, 39, 0.12);
+}
